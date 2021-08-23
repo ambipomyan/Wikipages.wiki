@@ -1,4 +1,5 @@
-神经生物学（This page is constructed in Chinese.）: quick start with Neorobiology, mainly acccording to *Bear, Mark, Barry Connors, and Michael A. Paradiso. Neuroscience: Exploring the Brain, Enhanced Edition: Exploring the Brain. Jones & Bartlett Learning, 2020.*
+Quick start with Neurobiology, mainly according to *Bear, Mark, Barry Connors, and Michael A. Paradiso. Neuroscience: Exploring the Brain, Enhanced Edition: Exploring the Brain. Jones & Bartlett Learning, 2020.*  
+
 
 ### 神经系统的高级整合功能
 #### 外周神经系统的整合
