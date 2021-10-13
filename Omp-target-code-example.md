@@ -21,7 +21,7 @@ while (error > tol && count < 100*batch) {                                // hos
 {
     while (error > tol && count < 100*batch) {
         for (int i = 0; i < update_itr/batch; i++) {
-#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers])
+#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers]) nowait
 {
             forward( network_inputs, network_outputs, network_nlayers);
             compute( network_inputs, network_outputs, network_nlayers, data);
@@ -67,11 +67,18 @@ Device end:
 ```
 void forward(float *a, float *b, int n) {
     int i;
-#pragma omp for private(i)
+#pragma omp parallel for num_threads(8) private(i)
     for (i = 1; i < n; i++) {
         b[i] = a[i-1];
     }
 };
+```
+
+## Compile & run
+
+```
+clang target.c -L/opt/llvm/llvm-12.x-install/lib/ -lm -fopenmp -fopenmp-targets=nvptx64 -o target
+./target
 ```
 
 ## Performance
