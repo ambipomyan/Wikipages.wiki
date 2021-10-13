@@ -81,7 +81,7 @@ void forward(float *a, float *b, int n) {
 
 ```omp_parallel``` 4.749000s
 
-```omp_target + omp_parallel``` ?
+```omp_target_data + omp_parallel``` 4.807000s
 
 
 ## Notes
