@@ -22,25 +22,21 @@ TODOs:
 3. optimization: get batch size, adapted schedule from input data
 
 ```
-#pragma omp target data map(to: network_outputs[0:network_nlayers])
-{
-    while (error > tol && count < 100*batch) {
-        for (int i = 0; i < update_itr/batch; i++) {
+while (error > tol && count < 100*batch) {
+    for (int i = 0; i < update_itr/batch; i++) {
 #pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers]) // need to change index of data[] to make sure that data matches batch
 {
-            forward( network_inputs, network_outputs, network_nlayers);
-            compute( network_inputs, network_outputs, network_nlayers, data);
-            backward(network_inputs, network_outputs, network_nlayers);
+        forward( network_inputs, network_outputs, network_nlayers);
+        compute( network_inputs, network_outputs, network_nlayers, data);
+        backward(network_inputs, network_outputs, network_nlayers);
 } // target region ends
-        } // for loop ends
+    } // for loop ends
 #pragma omp target update from(network_outputs[0:network_nlayers])
-        error = update(network_outputs, network_nlayers);
+    error = update(network_outputs, network_nlayers);
 
-        if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);
-        count++;
-    } // while loop ends
-} // target data region ends
-
+    if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);
+    count++;
+} // while loop ends
 ```
 
 ```data```, ```network_inputs``` are the array needs to be copied to device, but no need to be copied back; ```network_outputs``` is the array need to be copied to device and finally be copied back. ```error``` is computed on host end.
