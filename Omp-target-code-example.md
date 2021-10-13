@@ -21,7 +21,7 @@ while (error > tol && count < 100*batch) {                                // hos
 {
     while (error > tol && count < 100*batch) {
         for (int i = 0; i < update_itr/batch; i++) {
-#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers]) nowait
+#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers])
 {
             forward( network_inputs, network_outputs, network_nlayers);
             compute( network_inputs, network_outputs, network_nlayers, data);
