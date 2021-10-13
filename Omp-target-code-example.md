@@ -17,18 +17,18 @@ while (error > tol && count < 100*batch) {                                // hos
 ```
 
 ```
-#pragma omp target data map(tofrom: network_outputs)
+#pragma omp target data map(tofrom: network_outputs[0:network_nlayers])
 {
     while (error > tol && count < 100*batch) {
         for (int i = 0; i < update_itr/batch; i++) {
-#pragma omp target map(to: data, network_inputs) map(tofrom: network_outputs)
+#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers]) map(tofrom: network_outputs[0:network_nlayers])
 {
             forward( network_inputs, network_outputs, network_nlayers);
             compute( network_inputs, network_outputs, network_nlayers, data);
             backward(network_inputs, network_outputs, network_nlayers);
 } // target region ends
         } // for loop ends
-#pragma omp target update from(network_outputs)
+#pragma omp target update from(network_outputs[0:network_nlayers])
         error = update(network_outputs, network_nlayers);
 
         if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);
@@ -79,9 +79,9 @@ void forward(float *a, float *b, int n) {
 
 ```original``` 8.002000s
 
-```omp_parallel``` 3.749000s
+```omp_parallel``` 4.749000s
 
-```omp_target + omp_parallel``` 1.938000s
+```omp_target + omp_parallel``` ?
 
 
 ## Notes
