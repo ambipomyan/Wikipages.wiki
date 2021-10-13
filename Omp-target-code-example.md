@@ -16,6 +16,11 @@ while (error > tol && count < 100*batch) {                                // hos
 }
 ```
 
+TODOs:
+1. remove outer most target data
+2. try to pipeline data copy of next batch and computation of current batch
+3. optimization: get batch size, adapted schedule from input data
+
 ```
 #pragma omp target data map(to: network_outputs[0:network_nlayers])
 {
