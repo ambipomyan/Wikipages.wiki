@@ -17,7 +17,7 @@ while (error > tol && count < 100*batch) {                                // hos
 ```
 
 ```
-#pragma omp target data map(tofrom: network_outputs[0:network_nlayers])
+#pragma omp target data map(to: network_outputs[0:network_nlayers])
 {
     while (error > tol && count < 100*batch) {
         for (int i = 0; i < update_itr/batch; i++) {
