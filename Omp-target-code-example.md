@@ -60,7 +60,7 @@ void forward(float *a, float *b, int n) {
 };
 ```
 
-## Performance:
+## Performance
 30 batches: 
 
 ```original``` 8.002000s
