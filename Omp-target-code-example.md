@@ -90,6 +90,7 @@ clang target.c -L/opt/llvm/llvm-12.x-install/lib/ -lm -fopenmp -fopenmp-targets=
 
 ```omp_target_data + omp_parallel``` 4.807000s
 
+```omp_target_data + omp_target + omp_parallel``` 1.367000s (if no nowait, the time should be really long...most of the time spent on Sync)
 
 ## Notes
 Oct. 04
