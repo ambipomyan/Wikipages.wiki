@@ -3,6 +3,20 @@
 ### Offloading
 
 ```
+while (error > tol && count < 100*batch) {                                // host, check error
+    for (int i = 0; i < update_itr/batch; i++) {
+        forward( network_inputs, network_outputs, network_nlayers);       // device, get data, network_inputs, network_outputs
+        compute( network_inputs, network_outputs, network_nlayers, data); // device
+        backward(network_inputs, network_outputs, network_nlayers);       // device
+    }
+    error = update(network_outputs, network_nlayers);                     // host, get network_outputs, compute error
+
+    if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);        // host
+    count++;                                                              // host
+}
+```
+
+```
 #pragma omp target data map(tofrom: network_outputs)
 {
     while (error > tol && count < 100*batch) {
@@ -65,7 +79,7 @@ void forward(float *a, float *b, int n) {
 
 ```original``` 8.002000s
 
-```omp parallel``` 3.749000s
+```omp_parallel``` 3.749000s
 
 ```omp_target + omp_parallel``` 1.938000s
 
