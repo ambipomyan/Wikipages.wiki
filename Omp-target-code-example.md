@@ -3,11 +3,11 @@
 ### Offloading
 
 ```
-#pragma omp target data map(alloc: data, network_inputs, network_outputs)
+#pragma omp target data map(tofrom: network_outputs)
 {
     while (error > tol && count < 100*batch) {
         for (int i = 0; i < update_itr/batch; i++) {
-#pragma omp target map(from: data, network_inputs) map(tofrom: network_outputs)
+#pragma omp target map(to: data, network_inputs) map(tofrom: network_outputs)
 {
             forward( network_inputs, network_outputs, network_nlayers);
             compute( network_inputs, network_outputs, network_nlayers, data);
@@ -24,11 +24,11 @@
 
 ```
 
-```data```, ```network_inputs``` are the array needs to be copied to device, but no need to be copied back; ```network_outputs``` is the array need to be copied to device and finally be copied back.
+```data```, ```network_inputs``` are the array needs to be copied to device, but no need to be copied back; ```network_outputs``` is the array need to be copied to device and finally be copied back. ```error``` is computed on host end.
 
-Then, use target data to allocate memory on device and no more actions - no initialization and data copy: **omp target data** works with **omp target**, when target region is entered and the memory is already allocated on device, initialization/data copy happens. If there are multiple target regions, no copy-back-and-force if array is already on device. On exit of target data region, array created by target data alone will be deallocated. The array on host will be updated if the *map-type* is **from** or **tofrom**. After that the array on device will be deallocated (omp target, if is not in target data region, is also working like this).
+On entrance of target data region, the memory is allocated on device and no more actions are taken - no initialization and data copy: **omp target data** works with **omp target**, when target region is entered and the memory is already allocated on device, initialization/data copy happens. On exit of target data region, array created by target data alone will be deallocated. The array on host will be updated if the *map-type* is **from** or **tofrom**. After that the array on device will be deallocated (omp target, if is not in target data region, is also working like this).
 
-The array needs to be copied to device only is handled by **omp target data** and **omp target**: **omp target data** alloc the memory on device and **omp target** copies data from host to device. Also, for the target regions are still in target data region, then, even the *map-type* of **omp target** is **from**, data will not be copied back to host when on the exits of target region. Any array needs to be copied back to host is handled by **omp target** and **omp target update**. In this case, the *map-type* of **omp target** is **tofrom**, mapping the memory between host and device.
+The array needs to be copied to device only is handled by **omp target**: **omp target** copies data from host to device. Any array needs to be copied back to host is handled by **omp target data**, **omp target** and **omp target update**. In this case, the *map-type* of **omp target data** is **tofrom**, mapping the memory between host and device. Also, for the target regions are still in target data region, then, even the *map-type* of **omp target** is **tofrom**, data will not be copied back to host when on the exits of target region. Since ```error``` is computed on host, then **omp target update** is used for copying data from device to host in target data region.
 
 ### Parallelism
 
