@@ -1,4 +1,4 @@
-# Omp Target Implementation:
+# Omp Target Implementation
 ## Sample code
 ### Offloading
 
@@ -16,15 +16,13 @@ while (error > tol && count < 100*batch) {                                // hos
 }
 ```
 
-TODOs:
-1. remove outer most target data
-2. try to pipeline data copy of next batch and computation of current batch
-3. optimization: get batch size, adapted schedule from input data
+Add OMP TARGET:
 
 ```
+#pragma omp target data map(to: data[0, N], network_inputs[0:network_nlayers], network_outputs[0:network_nlayers])
 while (error > tol && count < 100*batch) {
     for (int i = 0; i < update_itr/batch; i++) {
-#pragma omp target map(to: data[0:n], network_inputs[0:network_nlayers]) // need to change index of data[] to make sure that data matches batch
+#pragma omp target nowait // NOWAIT is used for just illustration; Besides, if data is of large size, consider slicing 
 {
         forward( network_inputs, network_outputs, network_nlayers);
         compute( network_inputs, network_outputs, network_nlayers, data);
@@ -120,35 +118,6 @@ clang target.c -L/opt/llvm/llvm-12.x-install/lib/ -lm -fopenmp -fopenmp-targets=
 
 ```omp_target_data + omp_target + omp_parallel``` 1.367000s (if no nowait, the time should be really long...most of the time spent on Sync)
 
-## Notes
-Oct. 04
-
-```
-// data processing
-...
-network.input = data.vals; // seprate batch image and the weights
-network.weight;
-network.structure;
-// training
-#pragma omp target data map(to: network.structure) // decalre data copy(?) s1: one time copy is good enough
-while (batch||error) {
-     for (data.nrows/batch) {
-         #pragma omp target map(to: network.input) map(tofrom: network.weight) // copy batch image to GPU
-         {
-            #pragma omp parallel for // GPU end parallelism
-            for (network.nlayers) { // forwarding }
-            
-            #pragma omp parallel for // GPU end parallelism
-            for (network.nlayers) { // computing cost function }
-            
-            #pragma omp parallel for // GPU end parallelism
-            for (network.nlayers) { // backwarding }
-         }
-         
-         if (one more batch is finished) { for (network.nlayers) { // updating } } // check if this computaiton can happen on CPU, GPU or CPU/GPU
-    }
-}  // target region ends
-
-//testing
-...
-```
+## TODOs
+1. try to pipeline data copy of next batch and computation of current batch
+2. optimization: get batch size, adapted schedule from input data
