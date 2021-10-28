@@ -3,16 +3,14 @@
 ### Offloading
 
 ```
-while (error > tol && count < 100*batch) {                                // host, check error
-    for (int i = 0; i < update_itr/batch; i++) {
-        forward( network_inputs, network_outputs, network_nlayers);       // device, get data, network_inputs, network_outputs
-        compute( network_inputs, network_outputs, network_nlayers, data); // device
-        backward(network_inputs, network_outputs, network_nlayers);       // device
+while (error > tol && count < max_batches) {                         // host, check error
+    for (int i = 0; i < img.col/batch; i++) {
+        forward( network_inputs, network_outputs, network_nlayers);  // device, get data, network_inputs, network_outputs
+        backward(network_inputs, network_outputs, network_nlayers);  // device
+        error = update(network_outputs, network_nlayers);            // host, get network_outputs, compute error
     }
-    error = update(network_outputs, network_nlayers);                     // host, get network_outputs, compute error
-
-    if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);        // host
-    count++;                                                              // host
+    if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);   // host
+    count++;                                                         // host
 }
 ```
 
@@ -20,17 +18,16 @@ Add OMP TARGET:
 
 ```
 #pragma omp target data map(to: data[0, N], network_inputs[0:network_nlayers], network_outputs[0:network_nlayers])
-while (error > tol && count < 100*batch) {
-    for (int i = 0; i < update_itr/batch; i++) {
+while (error > tol && count < max_batches) {
+    for (int i = 0; i < img.col/batch; i++) {
 #pragma omp target nowait // NOWAIT is used for just illustration; Besides, if data is of large size, consider slicing 
 {
         forward( network_inputs, network_outputs, network_nlayers);
-        compute( network_inputs, network_outputs, network_nlayers, data);
         backward(network_inputs, network_outputs, network_nlayers);
 } // target region ends
-    } // for loop ends
 #pragma omp target update from(network_outputs[0:network_nlayers])
-    error = update(network_outputs, network_nlayers);
+        error = update(network_outputs, network_nlayers);
+    } // for loop ends
 
     if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);
     count++;
