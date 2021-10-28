@@ -28,7 +28,6 @@ while (error > tol && count < max_batches) {
 #pragma omp target update from(network_outputs[0:network_nlayers])
         error = update(network_outputs, network_nlayers);
     } // for loop ends
-
     if (count%100 == 0) printf("iter#%4d:%f\n", count/100, error);
     count++;
 } // while loop ends
