@@ -30,17 +30,21 @@ network->truth = data->y;
 ...
 count = 0;
 #pragma omp target data map(tofrom: network)   // How to copy data in terms of a structure? To split data and other parameters?
+{
 while (count < max_batches) {
 {
     for (int i = 0; i < img.col/batch; i++) {
 #pragma omp target                             // How to handle Sync?
+{
         forward(network->input, network->truth, network->weights, ...);
         backward(network->outputs, network->truth, network->weights, ...);
-        update(network->weights, ...);                          
-    } // for loop ends
+        update(network->weights, ...);
 } // target region ends
+    } // for loop ends
+
     count++;
 } // while loop ends
+} // target data region ends
 ```
 
 Within forward/backward/update modules
