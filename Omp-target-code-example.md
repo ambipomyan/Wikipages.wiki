@@ -31,9 +31,9 @@ network->truth = data->y;
 count = 0;
 #pragma omp target data map(tofrom: network)   // How to copy data in terms of a structure? To split data and other parameters?
 while (count < max_batches) {
-#pragma omp target                             // How to handle Sync?
 {
     for (int i = 0; i < img.col/batch; i++) {
+#pragma omp target                             // How to handle Sync?
         forward(network->input, network->truth, network->weights, ...);
         backward(network->outputs, network->truth, network->weights, ...);
         update(network->weights, ...);                          
@@ -41,6 +41,31 @@ while (count < max_batches) {
 } // target region ends
     count++;
 } // while loop ends
+```
+
+Within forward/backward/update modules
+
+```
+while(count< max_batches) {
+    for (int l = 0; l < network->n; l++) {
+#pragma omp parallel for
+        for (int i = 0; i < network->batch*network->outputs) {
+            for (int j = 0; j < network->channels) {
+                // conv...
+            }
+        }
+
+#pragma omp parallel for
+        for (;;) {
+            for (;;) {
+                for (;;) {
+                    // conv...
+                }
+            }
+        }
+
+...
+
 ```
 
 All the data, including images and model parameters, are in the structure network.
