@@ -84,6 +84,8 @@ The array needs to be copied to device only is handled by **omp target**: **omp 
 
 Compile
 
+Clang and llvm version need to be matched. For instance, on cci-carina, the lib for llvm-14 is shown below.
+
 ```
 clang target.c -L/opt/llvm/llvm-12.x-install/lib/ -lm -fopenmp -fopenmp-targets=nvptx64 -o target
 ```
