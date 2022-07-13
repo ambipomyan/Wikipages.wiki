@@ -1,11 +1,10 @@
 ## Install Numba package
-
 ```
 pip3 install numba
 ```
 
 ## Sample run
-#### Code
+#### Code 01
 ```
 from numba import jit
 import numpy as np
@@ -31,8 +30,7 @@ end = time.time()
 print("time1: ", end - start)
 ```
 
-#### Results
-
+#### Results 01
 ```
 time1:  0.2662632465362549
 time1:  3.337860107421875e-06
@@ -55,6 +53,57 @@ if go_fast(x) is printed out:
 
 notes1: ```@jit(nopython=True)``` is the preferred mode for writing the parallel code  
 notes2: with cache, the second run is much faster
+
+#### Code 02
+###### kernel.py
+```
+from numba import cuda
+
+def cpu_foo(x, N):
+    for pos in range(N): x[pos] += 1
+
+@cuda.jit
+def gpu_foo(x, N):
+    tx = cuda.threadIdx.x
+    ty = cuda.blockIdx.x
+    bw = cuda.blockDim.x
+
+    pos = tx + ty*bw
+    if pos < N: x[pos] += 1
+```
+
+###### main.py
+```
+from numba import cuda
+import numpy as np
+import time
+
+#define blocks and threads
+BLOCKS  = 256
+THREADS = 32
+
+from kernel import cpu_foo, gpu_foo
+
+N = 1000000
+x = np.arange(N)
+
+start = time.time()
+cpu_foo(x, N)
+end = time.time()
+print("time1: ", end - start)
+
+start = time.time()
+gpu_foo[BLOCKS, THREADS](x, N)
+end = time.time()
+print("time2: ", end - start)
+```
+
+#### Results 02
+```
+time1:  0.3135833740234375
+time2:  0.1905529499053955
+```
+notes1: gpu version get better performance with larger sizes
 
 ## Solution to some problems
 #### Check the match-up for CUDA and Numba version
