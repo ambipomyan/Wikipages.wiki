@@ -108,9 +108,9 @@ notes1: gpu version get better performance with larger sizes
 #### Code03
 Arrange shared memory when writing kernel code:
 ```
-vals = cuda.shared.array(shape=(MEMSIZE), dtype=int16)
+vals = cuda.shared.array(shape=(MEMSIZE), dtype=int32)
 ```
-Notes1: MEMSIZE is a **constant**, plus, int16 is class imported from numba
+Notes1: MEMSIZE is a **constant**, plus, int32 is a class imported from numba
 
 ## Solution to some problems
 #### Check the match-up for CUDA and Numba version
