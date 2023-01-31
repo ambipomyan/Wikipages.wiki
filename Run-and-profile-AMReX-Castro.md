@@ -22,7 +22,7 @@ make
 ```
 It may take a few minutes, the executable looks like ```Castro3d.gnu.MPI.OMP.ex```
 
-##### Run the code
+##### Run the code with certain number of processes and threads
 ```
 OMP_NUM_THREADS=4 mpiexec -n 4 ./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
 ```
