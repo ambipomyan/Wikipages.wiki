@@ -1,4 +1,4 @@
-### Run Castro
+### Build Castro
 ##### Get source code
 ```
 git clone --recursive https://github.com/AMReX-Astro/Castro.git
@@ -22,10 +22,26 @@ make
 ```
 It may take a few minutes, the executable looks like ```Castro3d.gnu.MPI.OMP.ex```
 
-##### Run the code with certain number of processes and threads
+##### Run
 ```
-OMP_NUM_THREADS=4 mpiexec -n 4 ./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
+./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
 ```
+
+
+### Run Castro
+##### Specify number of threads and number of processes
+```
+OMP_NUM_THREADS=4 mpiexec -n 2 ./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
+```
+Then
+```
+...
+MPI initialized with 2 MPI processes
+MPI initialized with thread support level 3
+OMP initialized with 4 OMP threads
+...
+```
+
 
 ### Profile Castro
 
