@@ -48,7 +48,7 @@ amr.n_cell           =  32 32 32
 ```
 
 ### Profile Castro
-Go back to ```Castro/Exec/hydro_tests/Sedov/GNUmakefile``` to enable profiling
+Go back to ```Castro/Exec/hydro_tests/Sedov/GNUmakefile``` to enable profiling then compile
 ```
 PROFILE    = TRUE
 TRACE_PROFILE  = TRUE
