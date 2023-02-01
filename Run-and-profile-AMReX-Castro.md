@@ -30,10 +30,11 @@ It may take a few minutes, the executable looks like ```Castro3d.gnu.MPI.OMP.ex`
 
 ### Run Castro
 ##### Specify number of threads and number of processes
+Use ```OMP_NUM_THREADS``` and ```mpiexec```
 ```
 OMP_NUM_THREADS=4 mpiexec -n 2 ./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
 ```
-Then
+Then the following messages can be seen in the beginning of the execution
 ```
 ...
 MPI initialized with 2 MPI processes
@@ -42,6 +43,11 @@ OMP initialized with 4 OMP threads
 ...
 ```
 
+##### Specify number of cells(problem size)
+Change ```amr.n_cell```
+```
+amr.n_cell           =  32 32 32
+```
 
 ### Profile Castro
 
