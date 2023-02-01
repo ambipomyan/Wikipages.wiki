@@ -56,4 +56,23 @@ PROFILE    = TRUE
 TRACE_PROFILE  = TRUE
 COMM_PROFILE   = TRUE
 ```
-Here full profiling is enabled and the results can be seen in the end of the execution
+Here full profiling is enabled and the results can be seen in the end of the execution, 4 items are concentrated:
+
+initialization
+```
+FabArray::setVal()
+```
+
+computation
+```
+Castro::construct_ctu_hydro_source()
+```
+
+data copy
+```
+amrex::Copy()
+```
+and
+```
+FabArray::ParallelCopy_nowait()
+```
