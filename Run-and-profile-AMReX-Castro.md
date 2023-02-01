@@ -36,11 +36,9 @@ OMP_NUM_THREADS=4 mpiexec -n 2 ./Castro3d.gnu.MPI.OMP.ex inputs.3d.sph
 ```
 Then the following messages can be seen in the beginning of the execution
 ```
-...
 MPI initialized with 2 MPI processes
 MPI initialized with thread support level 3
 OMP initialized with 4 OMP threads
-...
 ```
 
 ##### Specify number of cells(problem size)
