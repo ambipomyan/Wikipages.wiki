@@ -1,0 +1,23 @@
+Some prerequisites:
+```
+gcc 9.4.0
+g++ 9.4.0
+cmake 3.25.0
+```
+
+According to the "Getting start" page from LLVM-project, no need to rebuild, just configuring `-DLLVM_ENABLE_RUNTIMES="openmp"` if CUDA GPU is used
+```
+cmake -G "Unix Makefiles" --DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(pwd)/../install/ \
+-DLLVM_ENABLE_PROJECTS=‘clang' \
+-DLLVM_ENABLE_RUNTIMES="openmp" \
+-DLIBOMPTARGET_NVPTX_COMPUTE_CAPABILITIES=80 \
+../llvm
+```
+After while, it takes like forever,
+```
+make -j8
+```
+Then, the installation can be done by
+```
+make install
+```
