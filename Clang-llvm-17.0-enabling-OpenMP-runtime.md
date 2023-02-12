@@ -7,6 +7,7 @@ cmake 3.25.0
 
 #### Build Clang/llvm 17
 ```
+cd llvm-projects
 mkdir build
 cd build
 ```
