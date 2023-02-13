@@ -2,4 +2,4 @@
 ```
 sys profile ./darknet ...
 ```
-Than a *.sys-report file is generated, then, it can be opened by nsight-sys for view
+Then an `*.nsys-rep` file is generated, then, it can be opened by `nsight-sys` for view
