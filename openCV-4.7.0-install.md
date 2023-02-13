@@ -16,6 +16,5 @@ cmake --build .
 
 #### install
 ```
-make -j8
 make install
 ```
