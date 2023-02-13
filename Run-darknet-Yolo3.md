@@ -12,10 +12,10 @@ make
 ```
 
 #### cuDNN 8.0+ *_SPECIFY_LIMIT can not be recognized bug
-If you are using cuDNN 8.0+, please go to the following [link](https://github.com/arnoldfychen/darknet/blob/master/src/convolutional_layer.c) to handle the `CUDNN_MAJOR`. You need to replace the `/src/convolutional_layer.c` with the one you can find there.
+If you are using cuDNN 8.0+, please go to the following [link](https://github.com/arnoldfychen/darknet/blob/master/src/convolutional_layer.c) to handle the `CUDNN_MAJOR`. You need to replace the `src/convolutional_layer.c` with the one you can find there.
 
 #### IplImage bug
-go to `image_opencv.cpp`, add these headers:
+go to `src/image_opencv.cpp`, add these headers:
 ```
 #include "opencv2/core/core_c.h"
 #include "opencv2/videoio/legacy/constants_c.h"
