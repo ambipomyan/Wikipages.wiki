@@ -27,7 +27,7 @@ IplImage ipl = cvIplImage(m);
 ```
 
 #### opencv.pc not find bug
-Build openCv with `-DOPENCV_GENERATE_PKGCONFIG=YES`
+Build openCV with `-DOPENCV_GENERATE_PKGCONFIG=YES`
 
 #### window.cpp function not implemented bug
 install gtk2.0 before installing openCV
