@@ -17,7 +17,7 @@ cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 -DCMAKE_INSTALL_PREFIX=$(pwd)/../install/ \
 -DLLVM_ENABLE_PROJECTS=‘clang' \
 -DLLVM_ENABLE_RUNTIMES="openmp" \
--DLIBOMPTARGET_NVPTX_COMPUTE_CAPABILITIES=80 \
+-DLIBOMPTARGET_NVPTX_COMPUTE_CAPABILITIES=86 \
 ../llvm
 ```
 After while, it takes like forever,
