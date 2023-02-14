@@ -12,3 +12,19 @@ sudo apt install nvidia-driver-525
 
 #### Install cuda-toolkit
 download the .run file and install toolkit-12 only
+
+#### cuDNN
+
+Before issuing the following commands, you must replace X.Y and v8.x.x.x with your specific CUDA and cuDNN versions and package date.
+
+Navigate to your <cudnnpath> directory containing the cuDNN tar file.
+Unzip the cuDNN package.
+```
+tar -xvf cudnn-linux-x86_64-8.x.x.x_cudaX.Y-archive.tar.xz
+```
+Copy the following files into the CUDA toolkit directory.
+```
+sudo cp cudnn-*-archive/include/cudnn*.h /usr/local/cuda/include 
+sudo cp -P cudnn-*-archive/lib/libcudnn* /usr/local/cuda/lib64 
+sudo chmod a+r /usr/local/cuda/include/cudnn*.h /usr/local/cuda/lib64/libcudnn*
+```
