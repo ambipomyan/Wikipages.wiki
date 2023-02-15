@@ -25,7 +25,7 @@ The clue locates in the file `/external/amrex/Tools/GNUMake/sites/Make.unknown`,
  97 endif
 
 ```
-If the `CUDA_ARCH` can not be detected correctly, such as, `70` is used for A100, which should be `80`, then the `-arch` option will not work properly, then, the code can not be executed. The solution is: install the `demo_suite`, then you can see `/extras/demo_suite/deviceQuery`.
+If the `CUDA_ARCH` can not be detected correctly, such as, `70` is used for A100, which should be `80`, then the `-arch` option will not work properly, then, the code can not be executed. The solution is: install the `demo_suite`, then you can see `/extras/demo_suite/deviceQuery`. Plus, it works with CUDA 11.8.
 
 ### Build Castro
 ##### Get source code
