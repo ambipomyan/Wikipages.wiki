@@ -8,7 +8,7 @@ make
 
 #### Run
 ```
-./darknet detect cfg/yolo3.cfg yolo3.weights data/dog.jpg
+./darknet detect cfg/yolov3.cfg yolo3.weights data/dog.jpg
 ```
 
 #### cuDNN 8.0+ *_SPECIFY_LIMIT can not be recognized bug
