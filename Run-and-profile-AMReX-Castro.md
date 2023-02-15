@@ -1,3 +1,32 @@
+### One solution for `amrex::Abort::0::GPU symbol not found!!!` bug
+The clue locates in the file `/external/amrex/Tools/GNUMake/sites/Make.unknown`, starting at line 76
+```
+ 76 ifneq ($(NO_CUDA_CHECKING),TRUE)
+ 77 ifeq ($(USE_CUDA),TRUE)
+ 78   CUDA_HOME ?= /usr/local/cuda
+ 79 
+ 80   COMPILE_CUDA_PATH = $(CUDA_HOME)
+ 81   SYSTEM_CUDA_PATH = $(CUDA_HOME)
+ 82 
+ 83   cuda_device_query_result := $(shell $(CUDA_HOME)/extras/demo_suite/deviceQuery | grep "CUDA Capability")
+ 84   ifneq ($(cuda_device_query_result),)
+ 85      TEMP_CUDA_ARCH = $(lastword $(cuda_device_query_result))
+ 86 #      CUDA_ARCH = $(subst .,,$(TEMP_CUDA_ARCH))
+ 87      # We do this because pgfortran does not support all cuda arches.
+ 88      ifeq ($(TEMP_CUDA_ARCH),3.5)
+ 89          CUDA_ARCH = 35
+ 90      else
+ 91          CUDA_ARCH = $(firstword $(subst ., ,$(TEMP_CUDA_ARCH)))0
+ 92      endif
+ 93   endif
+ 94 endif
+ 95 endif
+ 96 
+ 97 endif
+
+```
+If the `CUDA_ARCH` can not be detected correctly, such as, `70` is used for A100, which should be `80`, then the `-arch` option will not work properly, then, the code can not be executed. The solution is: install the `demo_suite`, then you can see `/extras/demo_suite/deviceQuery`.
+
 ### Build Castro
 ##### Get source code
 ```
