@@ -11,6 +11,11 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 (base)conda activate py39
 (py39)
 ```
+### Add library path to $LD_LIBRARY_PATH
+```
+mkdir -p $CONDA_PREFIX/etc/conda/activate.d
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CONDA_PREFIX/lib/' > $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
+```
 
 ### Use conda to install cuda(cudatoolkit), cuDNN
 ```
