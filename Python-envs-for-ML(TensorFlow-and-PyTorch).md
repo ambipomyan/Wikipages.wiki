@@ -23,7 +23,7 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 ```
 Check if it is cuda enabled
 ```
-python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+(py39)python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 ```
 
 ### Work around with TensorFlow2
