@@ -27,10 +27,14 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 - If `slim` is not working, then package `tf_slim` is needed, also, in the code, replace `slim = tf.contrib.slim` by `import tf_slim as slim`
 - If `libnvinfer.so.7`/`libnvinfer_plugin.so.7` symbol not found is reported, then download the package `tensorRT` to get `libnvinfer.so.8`/`libnvinfer_plugin.so.8`and create soft-link of `libnvinfer.so.7`/`libnvinfer_plugin.so.7` in path `env/py39/lib/`
 
-### Use conda to install PyTorch
+### Use conda to install PyTorch cuda enabled
 ```
-(py39)conda install pytorch torchvision -c pytorch
+(py39)pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
+```
+Check if it is cuda enabled 
+```
+(py39)python -c "import torch; print(torch.cuda.is_available())"
 ```
 
 ### Work around with PyTorch
-- If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` install, considering using the line `(py39)conda install pytorch -c pytorch` instead of `(py39)pip install torch`
+- If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` install, considering using the line above instead of the name only in `requirements.txt`
