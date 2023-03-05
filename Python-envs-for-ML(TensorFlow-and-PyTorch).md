@@ -12,9 +12,9 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 (py39)
 ```
 
-### Use conda to install cuda(cudatoolkit), cuDNN, and OpenCV
+### Use conda to install cuda(cudatoolkit), cuDNN
 ```
-(py39)conda install -c conda-forge cudatoolkit=11.2.2 cudnn=8.1.0 opencv=4.6.0
+(py39)conda install -c conda-forge cudatoolkit=11.3 cudnn=8.1
 ```
 
 ### Use conda to install TensorFlow
