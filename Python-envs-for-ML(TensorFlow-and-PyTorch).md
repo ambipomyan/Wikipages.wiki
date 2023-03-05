@@ -33,4 +33,4 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 ```
 
 ### Work around with PyTorch
-If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` install, considering using the line `(py39)conda install pytorch -c pytorch` instead of `(py39)pip install torch`
+- If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` install, considering using the line `(py39)conda install pytorch -c pytorch` instead of `(py39)pip install torch`
