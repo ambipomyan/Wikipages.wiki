@@ -42,3 +42,14 @@ Check if it is cuda enabled
 
 ### Work around with PyTorch
 - If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` installation, considering using the line above instead of the name only in `requirements.txt`
+
+### Summary
+```
+Ubuntu      20.04
+cudatookit  11.3
+cuda driver 525.x
+cuDNN       8.1
+opencv      4.6
+tensorflow  2.11
+pytorch     1.12.1
+```
