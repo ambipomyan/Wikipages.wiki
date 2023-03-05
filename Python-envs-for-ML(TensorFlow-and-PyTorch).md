@@ -21,6 +21,10 @@ Use ```source ~/.bashrc``` to refresh/restart terminal before using ```conda```
 ```
 (py39)conda install tensorflow==2.11.*
 ```
+Check if it is cuda enabled
+```
+python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+```
 
 ### Work around with TensorFlow2
 - If the code is implemented by Tensorflow1, then change `import tensorflow as tf` to `import tensorflow.compat.v1 as tf`
