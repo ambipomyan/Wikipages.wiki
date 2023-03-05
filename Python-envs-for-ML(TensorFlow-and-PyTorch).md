@@ -17,7 +17,7 @@ mkdir -p $CONDA_PREFIX/etc/conda/activate.d
 echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CONDA_PREFIX/lib/' > $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
 ```
 
-### Use conda to install cuda(cudatoolkit), cuDNN
+### Use conda to install cudatoolkit and cudnn
 ```
 (py39)conda install -c conda-forge cudatoolkit=11.3 cudnn=8.1
 ```
