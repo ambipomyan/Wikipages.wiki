@@ -41,7 +41,7 @@ Check if it is cuda enabled
 ```
 
 ### Work around with PyTorch
-- If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` installation, considering using the line above instead of the name only in `requirements.txt`
+- If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` installation, considering using the line above instead of the name `pytorch` only in `requirements.txt`
 
 ### Summary
 One possible combination
