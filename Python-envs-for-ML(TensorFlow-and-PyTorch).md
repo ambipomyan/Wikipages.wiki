@@ -22,6 +22,11 @@ echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CONDA_PREFIX/lib/' > $CONDA_PREFI
 (py39)conda install -c conda-forge cudatoolkit=11.3 cudnn=8.1
 ```
 
+### Use pip to install opencv-python
+```
+(py39)pip install opencv-python
+```
+
 ### Use pip to install TensorFlow
 ```
 (py39)pip install tensorflow==2.11.*
