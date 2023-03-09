@@ -53,6 +53,7 @@ Check if it is cuda enabled
 
 ### Work around with PyTorch
 - If `cudaGetStatusString` symbol not found is reported, then there could be something wrong with `torch` installation, considering using the line above instead of the name `pytorch` only in `requirements.txt`
+- If libtinfo.so.6 contains no version information of vim, bash, etc. create a soft-link of /lib/x86_64-linux-gnu/libtinfo.so.6 in path env/py39/lib/
 
 ### Summary
 One possible combination
