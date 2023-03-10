@@ -11,14 +11,14 @@ sudo apt install nvidia-driver-525
 ```
 
 #### Install cuda-toolkit
-Download and run the .run file, link: https://developer.nvidia.com/cuda-downloads?target_os=Linux, uncheck the cuda-driver to install rest of the items(demo suite is needed for compute capability query)
+Download and run the .run file, find the .run file from this [link](https://developer.nvidia.com/cuda-downloads?target_os=Linux), uncheck the cuda-driver to install rest of the items(demo suite is needed for compute capability query)
 ```
 sudo sh *.run
 ```
 
 #### install cuDNN
 
-Before issuing the following commands, you must replace X.Y and v8.x.x.x with your specific CUDA and cuDNN versions and package date, find the tar file from this link: https://developer.nvidia.com/rdp/cudnn-download(Nvidia account needed)
+Before issuing the following commands, you must replace X.Y and v8.x.x.x with your specific CUDA and cuDNN versions and package date, find the tar file from this [link](https://developer.nvidia.com/rdp/cudnn-download) (Nvidia account needed)
 
 Navigate to your <cudnnpath> directory containing the cuDNN tar file.
 Unzip the cuDNN package.
