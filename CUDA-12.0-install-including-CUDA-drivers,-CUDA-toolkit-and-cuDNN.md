@@ -18,7 +18,7 @@ sudo sh *.run
 
 #### install cuDNN
 
-Before issuing the following commands, you must replace X.Y and v8.x.x.x with your specific CUDA and cuDNN versions and package date.
+Before issuing the following commands, you must replace X.Y and v8.x.x.x with your specific CUDA and cuDNN versions and package date, find the tar file from this link: https://developer.nvidia.com/rdp/cudnn-download(Nvidia account needed)
 
 Navigate to your <cudnnpath> directory containing the cuDNN tar file.
 Unzip the cuDNN package.
