@@ -5,13 +5,13 @@ sudo apt autoremove
 ```
 
 #### Install driver
-use `nvidia-driver-525` for CUDA 12
+Use `nvidia-driver-525` for CUDA 12
 ```
 sudo apt install nvidia-driver-525
 ```
 
 #### Install cuda-toolkit
-download and run the .run file, link: https://developer.nvidia.com/cuda-downloads?target_os=Linux, uncheck the cuda-driver to install rest of the items(demo suite is needed for compute capability query)
+Download and run the .run file, link: https://developer.nvidia.com/cuda-downloads?target_os=Linux, uncheck the cuda-driver to install rest of the items(demo suite is needed for compute capability query)
 ```
 sudo sh *.run
 ```
