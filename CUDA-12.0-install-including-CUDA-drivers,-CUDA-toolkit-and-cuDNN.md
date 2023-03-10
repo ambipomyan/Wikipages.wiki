@@ -13,7 +13,7 @@ sudo apt install nvidia-driver-525
 #### Install cuda-toolkit
 Download and run the .run file, find the .run file from this [link](https://developer.nvidia.com/cuda-downloads?target_os=Linux), uncheck the cuda-driver to install rest of the items
 - `demo suite` is needed for compute capability query, AMReX will not work if it is missing
-- The recommended version is: CUDA 11.8 for clang/llvm 15.x/17.x(although still partially supported), plus, AMReX can be compiled with CUDA 11.8
+- The recommended version is: CUDA 11.8 for clang/llvm 17.x(although still partially supported), plus, AMReX can be compiled with CUDA 11.8
 ```
 sudo sh *.run
 ```
