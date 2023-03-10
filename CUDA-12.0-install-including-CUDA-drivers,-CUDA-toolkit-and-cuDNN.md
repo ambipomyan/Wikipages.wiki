@@ -5,7 +5,7 @@ sudo apt autoremove
 ```
 
 #### Install driver
-Use `nvidia-driver-525` for CUDA 12
+Use `nvidia-driver-525` for up to CUDA 12
 ```
 sudo apt install nvidia-driver-525
 ```
