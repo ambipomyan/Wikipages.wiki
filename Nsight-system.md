@@ -1,4 +1,5 @@
 #### A quick sample run
+`nsys` and `nsight-sys` will be there as long as the cudatookit has been installed
 ```
 sys profile ./darknet ...
 ```
