@@ -41,6 +41,19 @@ Check if it is cuda enabled
 - If `slim` is not working, then package `tf_slim` is needed, also, in the code, replace `slim = tf.contrib.slim` by `import tf_slim as slim`
 - If `libnvinfer.so.7`/`libnvinfer_plugin.so.7` symbol not found is reported, then download the package `tensorRT` to get `libnvinfer.so.8`/`libnvinfer_plugin.so.8`and create the soft-link of `libnvinfer.so.7`/`libnvinfer_plugin.so.7` in path `env/py39/lib/`
 - If `libtinfo.so.6` contains no version information of vim, bash, etc. create a soft-link of `/lib/x86_64-linux-gnu/libtinfo.so.6` in path `env/py39/lib/`
+- If `ValueError: Memory growth cannot differ between GPU devices` is reported, please insert the following lines:
+```
+if gpus:
+  try:
+    # Currently, memory growth needs to be the same across GPUs
+    for gpu in gpus:
+      tf.config.experimental.set_memory_growth(gpu, True)
+    logical_gpus = tf.config.list_logical_devices('GPU')
+    print(len(gpus), "Physical GPUs,", len(logical_gpus), "Logical GPUs")
+  except RuntimeError as e:
+    # Memory growth must be set before GPUs have been initialized
+    print(e)
+```
 
 ### Use pip to install PyTorch(cuda enabled ver.)
 ```
