@@ -43,6 +43,7 @@ Check if it is cuda enabled
 - If `libtinfo.so.6` contains no version information of vim, bash, etc. create a soft-link of `/lib/x86_64-linux-gnu/libtinfo.so.6` in path `env/py39/lib/`
 - If `ValueError: Memory growth cannot differ between GPU devices` is reported, please insert the following lines:
 ```
+gpus = tf.config.list_physical_devices('GPU') # find this line
 if gpus:
   try:
     # Currently, memory growth needs to be the same across GPUs
